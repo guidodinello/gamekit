@@ -16,7 +16,7 @@ dependencies = []
 # gymnasium + numpy only -- gamekit.rl imports no training framework (no
 # torch, stable-baselines3, sb3-contrib), so there is no separate [rl-train]
 # extra. See gamekit#7 / src/gamekit/rl/env.py's module docstring.
-rl = ["gymnasium>=1.4.0", "numpy>=2.5.4"]
+rl = ["gymnasium>=1.4.0", "numpy>=2.5.5"]
 
 [build-system]
 requires = ["hatchling"]
@@ -77,7 +77,7 @@ ignore_missing_imports = true
 [dependency-groups]
 dev = [
     "pre-commit>=4.7.0",
-    "ruff>=0.17.5",
+    "ruff>=0.17.6",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "tach>=0.35.3",
