@@ -21,7 +21,16 @@ policy "cut as soon as it is legal, never change plan".
 3. **When to switch melds** ("cambiar de juego"). Given a partial plan (which
    sets/runs are being built) and the cards already seen, when is it worth
    breaking it for another? Counting live outs is the natural first rule.
-4. **Et cetera** (not in the original idea, added while writing this up):
+4. **Which partial melds are worth keeping.** Example: holding two 12s, is it
+   worth waiting for a third, or better to discard them early in case someone
+   cuts? The trade-off is the chance of completing the meld before the hand
+   ends against the points left in hand if it ends first. Without jokers, a
+   pair has 2 outs, the same as two consecutive same-suit cards open at both
+   ends, but a pair of 12s risks 20 points (with face cards at 10) and a pair
+   of 2s only 4. So the answer should depend on card value, live outs, turn,
+   and whether a card also fits another meld. Target output: a table of
+   keep/discard by partial meld and turn.
+5. **Et cetera** (not in the original idea, added while writing this up):
    take the discard or draw blind; which card is safest to discard; how much
    a joker is worth; how play changes near elimination.
 
@@ -64,7 +73,8 @@ Make these parameters of the engine and pick a default before running:
   [014](014-per-hand-vs-match-win-rate.md)).
 - **Design:** start with 2 players. Sweep a fixed cut threshold, then let it
   vary by turn, then by score; add meld switching as a separate arm so the
-  two effects are not mixed. Rotate seats and share deals across arms
+  two effects are not mixed. For question 4, start from the same hand and
+  compare keeping the pair against discarding it, by rank and turn. Rotate seats and share deals across arms
   (`gamekit.seats`, `gamekit.mc`, `gamekit.benchmark`).
 - **Gate:** not set. Choose the smallest difference worth detecting once
   question 1 gives the variance, and size `n` from that.
