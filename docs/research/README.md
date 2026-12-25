@@ -83,3 +83,4 @@ sections are a floor, not a ceiling.
 | [022](022-league-ratings.md) | League ratings: anchored Bradley-Terry/Elo over a round-robin, with the win matrix alongside | tested (descriptive; truco 010 and catan 013, no verdict) | 2026-10-10 |
 | [023](023-league-selfplay.md) | League self-play: PFSP opponent sampling from snapshots and fixed baselines | planned | 2026-10-07 |
 | [024](024-conga-cut-and-meld-switch.md) | Conga / Chinchón: average points per hand, when to cut, when to switch melds | idea | 2026-12-24 |
+| [025](025-generala-exact-strategy.md) | Generala: exact optimal strategy, and how few rules get close to it | idea | 2026-12-25 |
