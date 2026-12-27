@@ -77,8 +77,8 @@ ignore_missing_imports = true
 [dependency-groups]
 dev = [
     "pre-commit>=4.7.0",
-    "ruff>=0.17.7",
-    "mypy>=2.4.1",
+    "ruff>=0.17.8",
+    "mypy>=2.5.0",
     "pytest>=9.2.0",
     "tach>=0.35.3",
 ]
