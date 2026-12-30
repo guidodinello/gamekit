@@ -11,5 +11,3 @@ stdlib-only and importable with no extra installed; ``gamekit.rl.env`` needs
 every submodule import fail the moment ``gymnasium`` is missing, which is
 exactly the environment CI runs in.
 """
-
-from __future__ import annotations

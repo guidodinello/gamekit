@@ -2,8 +2,6 @@
 No numpy import here on purpose: see masking.py's module docstring for why
 (gamekit#7, D5)."""
 
-from __future__ import annotations
-
 import random
 
 from _fakegame import CLAIM, FakeCodec, FakeGame

@@ -67,8 +67,6 @@ factor out: the importance weight is inseparable from the specific ``p``/``q``
 pair a caller has in mind.
 """
 
-from __future__ import annotations
-
 import statistics
 from collections.abc import Callable, Iterable
 

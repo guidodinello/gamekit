@@ -2,8 +2,6 @@
 Extracted verbatim from catan's ``experiments/mcstats.py``.
 """
 
-from __future__ import annotations
-
 import math
 from typing import NamedTuple
 

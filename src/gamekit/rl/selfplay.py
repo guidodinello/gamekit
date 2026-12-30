@@ -27,8 +27,6 @@ checkpoints yet" and falls back to the baseline, and ``checkpoints()`` lists
 what is eligible right now, so a caller can log or assert on it at startup.
 """
 
-from __future__ import annotations
-
 import os
 import random
 from collections.abc import Callable

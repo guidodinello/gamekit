@@ -1,8 +1,6 @@
 """Ported verbatim from catan's tests/test_experiments.py (mcstats section),
 plus tests for the new Accumulator[V, S, R] protocol."""
 
-from __future__ import annotations
-
 import random
 import statistics
 

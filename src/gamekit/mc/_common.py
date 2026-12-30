@@ -5,8 +5,6 @@ Stdlib-only, and imports nothing else from ``gamekit``, so any ``mc`` submodule
 can depend on it without creating a cycle (#51).
 """
 
-from __future__ import annotations
-
 from collections.abc import Callable, Iterable
 from statistics import NormalDist
 

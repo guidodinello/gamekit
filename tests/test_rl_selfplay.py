@@ -1,8 +1,6 @@
 """Tests for gamekit.rl.selfplay.OpponentPool -- stdlib only, runs
 unconditionally in CI (see gamekit#7's D5)."""
 
-from __future__ import annotations
-
 import random
 import re
 from pathlib import Path

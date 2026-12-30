@@ -35,8 +35,6 @@ multiples -- a real constraint, left as known future work rather than
 designed here on a guess. See the DESIGN discussion for gap 5's issue.
 """
 
-from __future__ import annotations
-
 from dataclasses import dataclass
 
 from gamekit.mc._common import drawn

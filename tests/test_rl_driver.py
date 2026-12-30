@@ -1,8 +1,6 @@
 """Tests for gamekit.rl.driver.advance_until_learner -- stdlib only, runs
 unconditionally in CI (see gamekit#7's D5: no gymnasium/numpy import here)."""
 
-from __future__ import annotations
-
 import random
 
 import pytest

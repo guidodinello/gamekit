@@ -20,8 +20,6 @@ one.) A game like that writes its own ``gym.Env`` around ``protocols``,
 reset pieces shared with this class) and ``selfplay``.
 """
 
-from __future__ import annotations
-
 import random
 from collections.abc import Callable, Sequence
 from typing import Any, Literal

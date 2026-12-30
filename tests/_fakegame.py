@@ -17,8 +17,6 @@ Turn structure:
     acknowledged, the turn advances.
 """
 
-from __future__ import annotations
-
 import dataclasses
 from collections.abc import Callable
 

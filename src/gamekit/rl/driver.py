@@ -14,8 +14,6 @@ re-deal loop) -- so the draw order and the loop bound live in one place
 instead of being copied per env (gamekit#55).
 """
 
-from __future__ import annotations
-
 import random
 from collections.abc import Callable, Sequence
 

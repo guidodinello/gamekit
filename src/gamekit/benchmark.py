@@ -29,8 +29,6 @@ No widening of this module's API is required for a team game -- see
 `guidodinello/truco-py#1 <https://github.com/guidodinello/truco-py/pull/1>`_.
 """
 
-from __future__ import annotations
-
 import argparse
 from collections.abc import Callable, Sequence
 from typing import Any

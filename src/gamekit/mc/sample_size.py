@@ -2,8 +2,6 @@
 comparison. Extracted verbatim from catan's ``experiments/mcstats.py``.
 """
 
-from __future__ import annotations
-
 import math
 
 from gamekit.mc._common import NORMAL, z_score

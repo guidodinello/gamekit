@@ -11,8 +11,6 @@ A single rating hides rock-paper-scissors structure, so ``summarize_league``
 always returns the win matrix and the cycle report next to the ratings.
 """
 
-from __future__ import annotations
-
 from gamekit.league.ratings import (
     PairwiseCounts,
     bootstrap_ratings,

@@ -1,8 +1,6 @@
 """Tests for gamekit.league.ratings: BT recovery, anchoring, bootstrap
 coverage, separation, and cycle detection."""
 
-from __future__ import annotations
-
 import random
 
 import pytest

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking
+- Python 3.14 is now the minimum (`requires-python = ">=3.14"`). Projects on
+  3.13 should stay on v0.5.0.
+- `from __future__ import annotations` is gone from every module, so
+  `__annotations__` and `dataclasses.fields(...)[i].type` now hold the evaluated
+  objects instead of strings.
+
 ## [0.5.0] - 2026-10-22
 
 ### Breaking

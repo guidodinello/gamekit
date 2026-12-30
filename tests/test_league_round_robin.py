@@ -1,8 +1,6 @@
 """Tests for gamekit.league.round_robin: scheduling, resume, roster
 independence, and a tiny end-to-end league with stub agents."""
 
-from __future__ import annotations
-
 import json
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor

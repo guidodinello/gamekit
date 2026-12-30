@@ -11,8 +11,6 @@ decision 10 -- ``gamekit`` imports from no game engine, ever).
 role an agent played.
 """
 
-from __future__ import annotations
-
 from typing import Protocol, runtime_checkable
 
 

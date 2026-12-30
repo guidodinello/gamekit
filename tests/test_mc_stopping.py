@@ -1,7 +1,5 @@
 """Tests for gamekit.mc.stopping (mmo-utils DESIGN.md gap 5)."""
 
-from __future__ import annotations
-
 import random
 from statistics import NormalDist
 
