@@ -6,26 +6,22 @@
 # subprojects — not needed for a single package).
 #
 # Typecheck Python added once the repo had real type-annotation coverage
-# (mypy's `disallow_untyped_defs` etc. in pyproject.toml) — mirrors
-# Tests (Python)'s 3.13/3.14 matrix for the same reason: catch a mypy
-# regression on either supported interpreter, not just whichever one a
-# contributor happens to run locally.
+# (mypy's `disallow_untyped_defs` etc. in pyproject.toml) — runs on the same
+# interpreter matrix as Tests (Python).
 #
 # gamekit-specific: require only the aggregate `CI` job below in the branch
 # ruleset. Matrix legs have per-leg check contexts (e.g. "Tests (Python)
-# (3.13)") that silently stop gating if a matrix or job is renamed; `CI` is
+# (3.14)") that silently stop gating if a matrix or job is renamed; `CI` is
 # stable and fails if any job it needs fails or is cancelled, so new jobs
 # only need adding to its `needs:` list.
 #
 # gamekit-specific: RL extra below is a separate job, not an `extras` axis
 # on Tests (Python) -- a matrix dimension renames every leg's check context
-# (e.g. "Tests (Python) (3.13, )"), which would silently invalidate the
-# required-status-checks entries already on this repo's branch ruleset.
-# It mirrors the 3.13/3.14 matrix for the same reason Typecheck Python does:
+# (e.g. "Tests (Python) (3.14, )"). It runs on the same interpreter matrix:
 # gamekit's own dependabot-automerge.yml auto-merges patch/minor bumps of
-# gymnasium/numpy with no human review, so this is the only thing that
-# would catch one of those bumps shipping wheels for one supported
-# interpreter and not the other.
+# gymnasium/numpy with no human review, and this is the only job that runs the
+# env tests against those bumps (the pre-commit mypy hook also type-checks
+# with the extra).
 #
 # Before the first push, check the target repo actually has what this
 # workflow assumes — two gaps found rolling this out the first time:
@@ -120,12 +116,12 @@ jobs:
   test-python:
     name: Tests (Python)
     runs-on: ${{ fromJSON(vars.CI_RUNNERS || '["ubuntu-latest"]') }}
-    # gamekit's declared floor is >=3.13; run both supported versions so
-    # that floor is actually tested, not just asserted in pyproject.toml.
+    # gamekit's declared floor is >=3.14; run it so that floor is actually
+    # tested, not just asserted in pyproject.toml.
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.13", "3.14"]
+        python-version: ["3.14"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -151,13 +147,11 @@ jobs:
   typecheck-python:
     name: Typecheck Python
     runs-on: ${{ fromJSON(vars.CI_RUNNERS || '["ubuntu-latest"]') }}
-    # Mirror Tests (Python)'s matrix -- a mypy regression on one supported
-    # interpreter and not the other is exactly the kind of thing this job
-    # exists to catch.
+    # Mirror Tests (Python)'s matrix.
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.13", "3.14"]
+        python-version: ["3.14"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -184,11 +178,11 @@ jobs:
     name: RL extra
     runs-on: ${{ fromJSON(vars.CI_RUNNERS || '["ubuntu-latest"]') }}
     # Mirror Tests (Python)'s matrix -- see the header comment for why this
-    # is a separate job and why it runs both interpreters.
+    # is a separate job.
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.13", "3.14"]
+        python-version: ["3.14"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -233,7 +227,7 @@ jobs:
           # because ephemeral self-hosted services (Ubicloud) need the cache (fitted Issue 361).
           enable-cache: ${{ !contains(runner.name, 'homelab') }}
           cache-dependency-glob: "uv.lock"
-          python-version: "3.13"
+          python-version: "3.14"
 
       - name: Build wheel
         run: uv build --wheel
@@ -245,7 +239,7 @@ jobs:
           wheels=(dist/*.whl)
           wheel="$PWD/${wheels[0]}"
           script="$PWD/.github/scripts/check_wheel_imports.py"
-          uv venv "$RUNNER_TEMP/core-venv" --python 3.13
+          uv venv "$RUNNER_TEMP/core-venv" --python 3.14
           uv pip install --python "$RUNNER_TEMP/core-venv" "$wheel"
           cd "$RUNNER_TEMP"
           core-venv/bin/python -I "$script"
@@ -257,7 +251,7 @@ jobs:
           wheels=(dist/*.whl)
           wheel="$PWD/${wheels[0]}"
           script="$PWD/.github/scripts/check_wheel_imports.py"
-          uv venv "$RUNNER_TEMP/rl-venv" --python 3.13
+          uv venv "$RUNNER_TEMP/rl-venv" --python 3.14
           uv pip install --python "$RUNNER_TEMP/rl-venv" "gamekit[rl] @ file://$wheel"
           cd "$RUNNER_TEMP"
           rl-venv/bin/python -I "$script" --rl
@@ -270,12 +264,12 @@ jobs:
         with:
           persist-credentials: false
 
-      # debug-statements pins language_version python3.13; ubuntu-latest's
+      # debug-statements pins language_version python3.14; ubuntu-latest's
       # system python is older.
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         id: py
         with:
-          python-version: "3.13"
+          python-version: "3.14"
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -284,7 +278,7 @@ jobs:
           # because ephemeral self-hosted services (Ubicloud) need the cache (fitted Issue 361).
           enable-cache: ${{ !contains(runner.name, 'homelab') }}
           cache-dependency-glob: "uv.lock"
-          python-version: "3.13"
+          python-version: "3.14"
 
       # pre-commit comes from the locked dev group; the local tach and mypy
       # hooks (`uv run ...`) run in the same locked environment.

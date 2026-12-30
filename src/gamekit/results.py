@@ -7,8 +7,6 @@ unchanged; ``RESULTS_DIR`` becomes a parameter instead of a module constant so
 each game points this at its own ``experiments/results/`` directory.
 """
 
-from __future__ import annotations
-
 import json
 import os
 import subprocess
@@ -30,7 +28,7 @@ def git_commit(cwd: Path | None = None) -> str:
             cwd=cwd,
         )
         return result.stdout.strip()
-    except (subprocess.CalledProcessError, FileNotFoundError, OSError):
+    except subprocess.CalledProcessError, FileNotFoundError, OSError:
         return "unknown"
 
 

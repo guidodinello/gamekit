@@ -9,8 +9,6 @@ Run it in a venv where the wheel is installed, with ``python -I`` and a cwd
 outside the repo, so the checkout's ``src/`` cannot shadow the wheel.
 """
 
-from __future__ import annotations
-
 import importlib
 import pkgutil
 import sys

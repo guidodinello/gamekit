@@ -3,7 +3,7 @@ name = "gamekit"
 version = "0.5.0"
 description = "Game-agnostic agents, Monte Carlo statistics, and benchmark harness for game-simulation/ML projects"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 authors = [{ name = "Guido Dinello", email = "guido.dinello@gmail.com" }]
 # Deliberately empty: every module in the core is stdlib-only, including
 # gamekit.mc's Sampler/Evaluator/Accumulator fold -- a vectorized sampler
@@ -26,7 +26,7 @@ build-backend = "hatchling.build"
 packages = ["src/gamekit"]
 
 [tool.ruff]
-target-version = "py313"
+target-version = "py314"
 line-length = 88
 extend-exclude = ["docs"]
 
@@ -57,7 +57,7 @@ line-ending = "auto"
 testpaths = ["tests"]
 
 [tool.mypy]
-python_version = "3.13"
+python_version = "3.14"
 disallow_untyped_defs = true
 disallow_incomplete_defs = true
 check_untyped_defs = true

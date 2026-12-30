@@ -24,8 +24,6 @@ interval is therefore exactly ``[anchor_rating, anchor_rating]``; every other
 interval is uncertainty *relative to the anchor*.
 """
 
-from __future__ import annotations
-
 import math
 import random
 from collections.abc import Iterable, Mapping, Sequence

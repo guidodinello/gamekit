@@ -8,8 +8,6 @@ does the one-line ``np.fromiter(mask, dtype=bool)`` conversion at the
 sb3-contrib boundary, where numpy is already a hard dependency.
 """
 
-from __future__ import annotations
-
 import random
 
 from gamekit.rl.protocols import ActionCodec

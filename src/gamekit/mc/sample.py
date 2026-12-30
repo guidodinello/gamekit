@@ -51,8 +51,6 @@ this would just be reinventing it), ``empirical_coverage``,
 with better small-``n`` coverage).
 """
 
-from __future__ import annotations
-
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 

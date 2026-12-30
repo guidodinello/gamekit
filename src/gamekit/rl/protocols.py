@@ -14,8 +14,6 @@ catan's robber-discard queue and trade-response round-trips mean the player
 who must decide next is not always the turn player.
 """
 
-from __future__ import annotations
-
 from typing import Protocol, runtime_checkable
 
 

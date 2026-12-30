@@ -6,8 +6,6 @@ was itself written against mmo-utils' naming (see ``mc/__init__.py``'s module
 docstring for the full lineage).
 """
 
-from __future__ import annotations
-
 import math
 from dataclasses import dataclass
 from typing import NamedTuple

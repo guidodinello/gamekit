@@ -9,8 +9,6 @@ or agent index -- swapping the agent in one seat never perturbs another seat's
 draws or its role assignment, which is what makes an arm's seat rotation exact.
 """
 
-from __future__ import annotations
-
 import hashlib
 import random
 from collections import defaultdict
@@ -49,11 +47,10 @@ def seat_rng_legacy(driver_seed: int, seat: int) -> random.Random:
     Frozen deliberately as ``random.Random(hash((driver_seed, seat)))`` --
     this exact expression, not a documented-stable replacement. ``hash()`` of
     an int tuple is an unspecified CPython implementation detail, but it has
-    been verified byte-identical across CPython 3.13 and 3.14 (the only two
-    versions this package supports). See ``tests/test_seats.py`` for the
-    pinned reference value that guards this contract -- if a future CPython
-    version breaks it, that test is where it will be caught, not silently in
-    a downstream game's numbers.
+    been verified byte-identical across CPython 3.13 and 3.14. See
+    ``tests/test_seats.py`` for the pinned reference value that guards this
+    contract -- if a future CPython version breaks it, that test is where it
+    will be caught, not silently in a downstream game's numbers.
 
     Deprecated: use :func:`seat_rng` for anything new. This function will not
     be removed while any committed result still depends on it.

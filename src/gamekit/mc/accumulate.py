@@ -38,8 +38,6 @@ Use ``MeanAccumulator`` when you're folding samples by hand; use
 fold for you.
 """
 
-from __future__ import annotations
-
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from typing import Protocol, runtime_checkable

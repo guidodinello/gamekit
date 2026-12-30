@@ -10,8 +10,6 @@ exist specifically to separate genuine negative correlation from the
 arithmetic of averaging. See gamekit/mc/variance.py's module docstring for
 the exact math each control is checking."""
 
-from __future__ import annotations
-
 import math
 import random
 

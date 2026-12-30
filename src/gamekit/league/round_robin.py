@@ -33,8 +33,6 @@ same file ``run_league`` would, whatever the roster or argument order.
 win-rate denominators and reported per pairing as ``ties``.
 """
 
-from __future__ import annotations
-
 import hashlib
 import itertools
 import json

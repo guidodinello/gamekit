@@ -5,8 +5,6 @@ when they're absent, so default CI (no extras installed) never fails here --
 see gamekit#7's D5.
 """
 
-from __future__ import annotations
-
 import random
 from typing import Any, Literal
 

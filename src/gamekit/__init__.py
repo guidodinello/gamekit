@@ -6,8 +6,6 @@ own module (``gamekit.seats``, ``gamekit.results``, ``gamekit.benchmark``,
 ``gamekit.mc``) so importers name what they use.
 """
 
-from __future__ import annotations
-
 from gamekit.agent import Agent
 
 __all__ = ["Agent"]

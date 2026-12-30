@@ -1,8 +1,6 @@
 """Tests for the unified Sampler -> Evaluator -> Accumulator fold
 (``gamekit.mc.sample``), resolving mmo-utils' DESIGN.md gap 1."""
 
-from __future__ import annotations
-
 import math
 import random
 import statistics

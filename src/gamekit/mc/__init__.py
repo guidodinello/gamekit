@@ -39,8 +39,6 @@ example of each):
 ``_common`` holds helpers shared between these modules and is not public.
 """
 
-from __future__ import annotations
-
 from gamekit.mc.accumulate import Accumulator, MeanAccumulator
 from gamekit.mc.intervals import ConfidenceInterval, MCResult, wilson_interval
 from gamekit.mc.sample import (
