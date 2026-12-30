@@ -31,7 +31,7 @@ line-length = 88
 extend-exclude = ["docs"]
 
 [tool.ruff.lint]
-select = ["E", "F", "B", "I", "N", "W", "UP", "TID"]
+select = ["E", "F", "B", "I", "N", "W", "UP", "TID", "BLE001", "RUF100"]
 
 # numpy/gymnasium arrive only with the [rl] extra and only gamekit.rl.env may
 # import them; anywhere else would break a plain `pip install gamekit`.
