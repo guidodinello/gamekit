@@ -27,6 +27,24 @@ def test_wilson_interval_matches_known_reference_values() -> None:
     assert 0.0 <= ci_extreme.lower < ci_extreme.upper < 1.0
 
 
+@pytest.mark.parametrize("alpha", [0.01, 0.05, 0.1])
+def test_wilson_interval_with_no_successes_stays_inside_unit_interval(
+    alpha: float,
+) -> None:
+    for n in range(1, 401):
+        lower, upper = wilson_interval(0, n, alpha)
+        assert 0.0 <= lower < upper < 1.0, f"{n=}"
+
+
+@pytest.mark.parametrize("alpha", [0.01, 0.05, 0.1])
+def test_wilson_interval_with_all_successes_stays_inside_unit_interval(
+    alpha: float,
+) -> None:
+    for n in range(1, 401):
+        lower, upper = wilson_interval(n, n, alpha)
+        assert 0.0 < lower < upper <= 1.0, f"{n=}"
+
+
 def test_sample_size_formulas_match_the_plan_table() -> None:
     assert two_proportion_sample_size(1 / 3, 0.05) == 1396
     assert two_proportion_sample_size(1 / 3, 0.02) == 8721

@@ -54,4 +54,7 @@ def wilson_interval(successes: int, n: int, alpha: float = 0.05) -> ConfidenceIn
     denom = 1 + z**2 / n
     center = p_hat + z**2 / (2 * n)
     spread = z * math.sqrt(p_hat * (1 - p_hat) / n + z**2 / (4 * n**2))
-    return ConfidenceInterval((center - spread) / denom, (center + spread) / denom)
+    # Float rounding can push a bound just past 0 or 1 at successes == 0 or n.
+    return ConfidenceInterval(
+        max(0.0, (center - spread) / denom), min(1.0, (center + spread) / denom)
+    )

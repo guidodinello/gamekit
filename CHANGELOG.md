@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `__annotations__` and `dataclasses.fields(...)[i].type` now hold the evaluated
   objects instead of strings.
 
+### Fixed
+- `wilson_interval` could return a bound just outside [0, 1] (about `-1e-17`, or
+  `1.0000000000000002`) when `successes` was 0 or `n`, because of float
+  rounding. Such a bound is now exactly 0 or 1. Which `n` were affected depends
+  on the platform (#117).
+
 ## [0.5.0] - 2026-10-22
 
 ### Breaking
