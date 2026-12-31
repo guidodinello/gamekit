@@ -21,7 +21,7 @@ FORBIDDEN = ("numpy", "gymnasium")
 
 
 def _reraise(name: str) -> None:
-    raise
+    raise  # noqa: PLE0704 - walk_packages calls this inside its except block
 
 
 def main() -> int:

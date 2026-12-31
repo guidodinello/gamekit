@@ -149,7 +149,7 @@ def test_step_advances_opponents_until_the_learner_must_act_again() -> None:
     env = _make_env()
     env.reset(seed=1)
 
-    obs, reward, terminated, truncated, info = env.step(np.int64(PASS))
+    obs, _, terminated, truncated, _ = env.step(np.int64(PASS))
 
     assert not terminated
     assert not truncated

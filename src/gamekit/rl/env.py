@@ -74,7 +74,8 @@ class SingleAgentEnv[StateT, ActionT](gym.Env[NDArray[np.float32], np.int64]):
     ``RuntimeError``.
     """
 
-    metadata: dict[str, list[str]] = {"render_modes": []}
+    # gymnasium's Env declares this as an instance variable, so ClassVar fails mypy.
+    metadata: dict[str, list[str]] = {"render_modes": []}  # noqa: RUF012
 
     def __init__(
         self,
